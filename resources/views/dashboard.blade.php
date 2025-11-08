@@ -32,14 +32,14 @@
             </div>
         </div>
 
-        <div class="col-md-3">
+        {{-- <div class="col-md-3">
             <div class="card text-center shadow-sm">
                 <div class="card-body">
                     <h5 class="card-title">Cancelled</h5>
                     <p class="display-6 text-danger">{{ \App\Models\Event::where('status', 'cancelled')->count() }}</p>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
 
     <hr class="my-5">

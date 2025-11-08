@@ -44,14 +44,14 @@ class EventController extends Controller
             'expected_participants' => 'nullable|integer|min:0',
             'category_id' => 'nullable|exists:categories,id',
             'department_id' => 'nullable|exists:departments,id',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            // 'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('events', 'public');
         }
 
-        $validated['created_by'] = auth()->id() ?? 1; // fallback if no auth yet
+        $validated['created_by'] = auth('admin')->id() ?? 1;
 
         Event::create($validated);
 

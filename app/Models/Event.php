@@ -16,7 +16,7 @@ class Event extends Model
         'time',
         'venue',
         'status',
-        'image',
+        // 'image',
         'expected_participants',
         'category_id',
         'department_id',

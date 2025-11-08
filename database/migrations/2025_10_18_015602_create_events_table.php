@@ -23,7 +23,8 @@ return new class extends Migration
             $table->integer('expected_participants')->nullable();
             $table->foreignId('category_id')->nullable()->constrained('categories')->nullOnDelete();
             $table->foreignId('department_id')->nullable()->constrained('departments')->nullOnDelete();
-            $table->foreignId('created_by')->constrained('admins')->cascadeOnDelete();
+            $table->foreignId('created_by')->nullable()->constrained('admins')->onDelete('cascade');
+
             $table->timestamps();
         });
     }
