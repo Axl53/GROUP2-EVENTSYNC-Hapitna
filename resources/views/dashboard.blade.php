@@ -1,18 +1,69 @@
-<x-layouts.app :title="__('Dashboard')">
-    <div class="flex h-full w-full flex-1 flex-col gap-4 rounded-xl">
-        <div class="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
+@extends('layouts.app')
+
+@section('content')
+<div class="container">
+    <h1 class="mb-4">Event Dashboard</h1>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Events</h5>
+                    <p class="display-6 text-primary">{{ \App\Models\Event::count() }}</p>
+                </div>
             </div>
         </div>
-        <div class="relative h-full flex-1 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-            <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
+
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Upcoming</h5>
+                    <p class="display-6 text-success">{{ \App\Models\Event::where('status', 'upcoming')->count() }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Completed</h5>
+                    <p class="display-6 text-secondary">{{ \App\Models\Event::where('status', 'completed')->count() }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Cancelled</h5>
+                    <p class="display-6 text-danger">{{ \App\Models\Event::where('status', 'cancelled')->count() }}</p>
+                </div>
+            </div>
         </div>
     </div>
-</x-layouts.app>
+
+    <hr class="my-5">
+
+    <h4>📅 Event Calendar</h4>
+    <div id="calendar" class="mt-4"></div>
+</div>
+@endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let calendarEl = document.getElementById('calendar');
+
+    let calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        height: 'auto',
+        events: '{{ route('dashboard.events') }}',
+        eventClick: function(info) {
+            alert('Event: ' + info.event.title + '\nDate: ' + info.event.start.toLocaleDateString());
+        }
+    });
+
+    calendar.render();
+});
+</script>
+@endpush

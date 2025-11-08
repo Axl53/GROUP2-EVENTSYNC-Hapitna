@@ -2,9 +2,22 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Department extends Model
 {
-    //
+    use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'head_name',
+        'contact_info',
+    ];
+
+    // Relationships
+    public function events()
+    {
+        return $this->hasMany(Event::class);
+    }
 }

@@ -2,15 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class ActivityLog extends Model
 {
     use HasFactory;
 
-    public $timestamps = false; // we only set created_at manually in migration
-    protected $fillable = ['admin_id','action','details','created_at'];
+    protected $fillable = [
+        'admin_id',
+        'action',
+        'details',
+    ];
 
     public function admin()
     {

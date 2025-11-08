@@ -2,16 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class EventReport extends Model
 {
     use HasFactory;
 
-    protected $table = 'event_reports';
-
-    protected $fillable = ['event_id','actual_attendees','remarks'];
+    protected $fillable = [
+        'event_id',
+        'actual_attendees',
+        'remarks',
+    ];
 
     public function event()
     {
