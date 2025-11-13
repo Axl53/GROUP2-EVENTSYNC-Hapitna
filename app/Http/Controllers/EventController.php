@@ -51,9 +51,19 @@ class EventController extends Controller
             $validated['image'] = $request->file('image')->store('events', 'public');
         }
 
-        $validated['created_by'] = auth('admin')->id() ?? 1;
+        $adminId = auth('admin')->check() ? auth('admin')->id() : null;
+        $validated['created_by'] = $adminId;
 
-        Event::create($validated);
+        $event = Event::create($validated);
+
+        // Automatically create a schedule for the event
+        if ($event->date && $event->time) {
+            $event->schedules()->create([
+                'activity_name' => $event->title,
+                'start_time' => $event->time,
+                'end_time' => null, // Can be set later
+            ]);
+        }
 
         return redirect()->route('events.index')->with('success', 'Event created successfully.');
     }
@@ -119,5 +129,28 @@ class EventController extends Controller
         $event->delete();
 
         return redirect()->route('events.index')->with('success', 'Event deleted successfully.');
+    }
+
+    /**
+     * Fetch events for FullCalendar.
+     */
+    public function fetch()
+    {
+        $events = Event::select('id', 'title', 'date', 'status')
+            ->whereNotNull('date')
+            ->get()
+            ->map(function ($event) {
+                return [
+                    'id' => $event->id,
+                    'title' => $event->title,
+                    'start' => $event->date,
+                    'backgroundColor' => $event->status === 'cancelled' ? '#dc3545' :
+                                        ($event->status === 'completed' ? '#198754' : '#0d6efd'),
+                    'borderColor' => $event->status === 'cancelled' ? '#dc3545' :
+                                    ($event->status === 'completed' ? '#198754' : '#0d6efd'),
+                ];
+            });
+
+        return response()->json($events);
     }
 }

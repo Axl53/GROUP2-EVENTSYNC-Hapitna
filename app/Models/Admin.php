@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+// ❗ IMPORTANT: Make sure this is imported
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 
+// ❗ IMPORTANT: Change 'extends Model' to 'extends Authenticatable'
 class Admin extends Authenticatable
 {
-    use HasFactory;
+    use Notifiable;
 
     protected $fillable = [
         'name',
@@ -17,5 +19,6 @@ class Admin extends Authenticatable
 
     protected $hidden = [
         'password',
+        'remember_token',
     ];
 }

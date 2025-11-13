@@ -2,10 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-// app/Http/Controllers/ScheduleController.php
-namespace App\Http\Controllers;
-
 use App\Models\Schedule;
 use App\Models\Event;
 use Illuminate\Http\Request;
@@ -70,9 +66,3 @@ class ScheduleController extends Controller
         return redirect()->route('schedules.index')->with('success', 'Schedule deleted.');
     }
 }
-
-
-// class ScheduleController extends Controller
-// {
-//     //
-// }

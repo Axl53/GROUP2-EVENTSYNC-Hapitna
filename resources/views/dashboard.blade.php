@@ -1,65 +1,99 @@
+
 @extends('layouts.app')
 
 @section('content')
-<div class="container">
-    <h1 class="mb-4">Event Dashboard</h1>
+<div class="container py-4">
+    <h1 class="mb-4 fw-bold text-center">📊 Event Dashboard</h1>
 
-    <div class="row">
+    <!-- Dashboard Stats -->
+    <div class="row g-4 mb-5">
         <div class="col-md-3">
-            <div class="card text-center shadow-sm">
+            <div class="card text-center shadow-sm border-0">
                 <div class="card-body">
-                    <h5 class="card-title">Total Events</h5>
-                    <p class="display-6 text-primary">{{ \App\Models\Event::count() }}</p>
+                    <h5 class="card-title text-muted">Total Events</h5>
+                    <p class="display-6 text-primary mb-0">{{ \App\Models\Event::count() }}</p>
                 </div>
             </div>
         </div>
 
         <div class="col-md-3">
-            <div class="card text-center shadow-sm">
+            <div class="card text-center shadow-sm border-0">
                 <div class="card-body">
-                    <h5 class="card-title">Upcoming</h5>
-                    <p class="display-6 text-success">{{ \App\Models\Event::where('status', 'upcoming')->count() }}</p>
+                    <h5 class="card-title text-muted">Upcoming</h5>
+                    <p class="display-6 text-success mb-0">{{ \App\Models\Event::where('status', 'upcoming')->count() }}</p>
                 </div>
             </div>
         </div>
 
         <div class="col-md-3">
-            <div class="card text-center shadow-sm">
+            <div class="card text-center shadow-sm border-0">
                 <div class="card-body">
-                    <h5 class="card-title">Completed</h5>
-                    <p class="display-6 text-secondary">{{ \App\Models\Event::where('status', 'completed')->count() }}</p>
+                    <h5 class="card-title text-muted">Completed</h5>
+                    <p class="display-6 text-secondary mb-0">{{ \App\Models\Event::where('status', 'completed')->count() }}</p>
                 </div>
             </div>
         </div>
 
-        {{-- <div class="col-md-3">
-            <div class="card text-center shadow-sm">
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm border-0">
                 <div class="card-body">
-                    <h5 class="card-title">Cancelled</h5>
-                    <p class="display-6 text-danger">{{ \App\Models\Event::where('status', 'cancelled')->count() }}</p>
+                    <h5 class="card-title text-muted">Cancelled</h5>
+                    <p class="display-6 text-danger mb-0">{{ \App\Models\Event::where('status', 'cancelled')->count() }}</p>
                 </div>
             </div>
-        </div> --}}
+        </div>
     </div>
 
     <hr class="my-5">
 
-    <h4>📅 Event Calendar</h4>
-    <div id="calendar" class="mt-4"></div>
+    <!-- Calendar Section -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white fw-bold">
+            📅 Event Calendar
+        </div>
+        <div class="card-body">
+            <!-- Pass the events URL via data-attribute -->
+            <div id="calendar" data-events="{{ route('dashboard.events') }}"></div>
+        </div>
+    </div>
 </div>
 @endsection
 
 @push('scripts')
+<!-- FullCalendar CSS & JS -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    let calendarEl = document.getElementById('calendar');
+    const calendarEl = document.getElementById('calendar');
+    const eventsUrl = calendarEl.dataset.events;
 
-    let calendar = new FullCalendar.Calendar(calendarEl, {
+    const calendar = new FullCalendar.Calendar(calendarEl, {
         initialView: 'dayGridMonth',
         height: 'auto',
-        events: '{{ route('dashboard.events') }}',
+        headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: 'dayGridMonth,timeGridWeek,timeGridDay'
+        },
+        events: eventsUrl,
         eventClick: function(info) {
-            alert('Event: ' + info.event.title + '\nDate: ' + info.event.start.toLocaleDateString());
+            info.jsEvent.preventDefault();
+            const event = info.event;
+
+            // Show event info in alert
+            alert(
+                '📌 ' + event.title + '\n' +
+                '📅 Date: ' + event.start.toLocaleString() + '\n' +
+                (event.extendedProps.venue ? '📍 Venue: ' + event.extendedProps.venue + '\n' : '') +
+                '🟢 Status: ' + (event.extendedProps.status ?? '')
+            );
+
+            // Optional: Go to event detail page
+            if(confirm("Do you want to view the event details?")) {
+                window.location.href = '/events/' + event.id;
+            }
         }
     });
 
@@ -67,3 +101,4 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 @endpush
+cdn.jsdelivr.net

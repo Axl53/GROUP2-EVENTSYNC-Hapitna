@@ -2,11 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
-
-namespace App\Http\Controllers;
-
 use App\Models\Admin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -95,9 +90,3 @@ class AdminController extends Controller
         return redirect()->route('admins.index')->with('success', 'Admin deleted successfully.');
     }
 }
-
-
-// class AdminController extends Controller
-// {
-//     //
-// }

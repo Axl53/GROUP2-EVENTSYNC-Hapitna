@@ -145,9 +145,18 @@
             </nav>
         </div>
 
-        <a href="{{ route('logout') }}" class="logout">
-            <i class="fa-solid fa-right-from-bracket me-2"></i> Log Out
-        </a>
+        @if(auth('admin')->check())
+            <a href="{{ route('logout') }}" class="logout" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                <i class="fa-solid fa-right-from-bracket me-2"></i> Log Out
+            </a>
+            <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                @csrf
+            </form>
+        @else
+            <a href="{{ route('admin.login') }}" class="logout" style="background: #2563eb; text-decoration: none;">
+                <i class="fa-solid fa-right-to-bracket me-2"></i> Admin Login
+            </a>
+        @endif
     </div>
 
     {{-- Main Content --}}
